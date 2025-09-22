@@ -1,0 +1,133 @@
+<%- include('../partials/page-title') %>
+<body class="bg-gradient-to-br from-pink-50 via-gray-50 to-gray-100 dark:from-[#161f3e] dark:via-[#1e2a4e] dark:to-[#1a2340] font-sans text-gray-800 dark:text-gray-200">
+
+  <%- include('../partials/header') %>
+
+  <main class="max-w-lg mx-auto mt-12 bg-white/90 dark:bg-[#070F2B]/90 backdrop-blur-lg p-8 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-600">
+    <h1 class="text-3xl font-extrabold text-center text-[#FF385C] mb-6 tracking-tight">
+      Create Your Account
+    </h1>
+
+    <% if (errorMessages && errorMessages.length > 0) { %>
+      <div class="mb-6 p-4 bg-red-100 dark:bg-red-900 border border-red-400 dark:border-red-700 text-red-700 dark:text-red-400 rounded-lg">
+        <ul class="list-disc list-inside">
+          <% errorMessages.forEach(error => { %>
+            <li><%= error %></li>
+          <% }); %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form action="/sign-up" method="post" class="space-y-5">
+      <!-- First & Last Name in same row -->
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label for="fName" class="block text-sm font-semibold text-gray-700 dark:text-gray-200">First Name</label>
+          <div class="relative mt-1">
+            <input type="text" id="fName" name="fName" value="<%= oldInput.fName %>" required
+              class="w-full border border-gray-300 dark:border-gray-600 rounded-lg pl-7 pr-3 py-1.5 text-sm shadow-sm 
+                     focus:ring-2 focus:ring-[#FF385C] focus:border-[#FF385C] outline-none transition bg-white dark:bg-[#1c2650] text-gray-800 dark:text-gray-200" />
+            <span class="absolute left-2.5 top-2 text-gray-400 dark:text-gray-400 text-sm">
+              <i class="fas fa-user"></i>
+            </span>
+          </div>
+        </div>
+
+        <div>
+          <label for="lName" class="block text-sm font-semibold text-gray-700 dark:text-gray-200">Last Name</label>
+          <div class="relative mt-1">
+            <input type="text" id="lName" name="lName" value="<%= oldInput.lName %>" required
+              class="w-full border border-gray-300 dark:border-gray-600 rounded-lg pl-7 pr-3 py-1.5 text-sm shadow-sm 
+                     focus:ring-2 focus:ring-[#FF385C] focus:border-[#FF385C] outline-none transition bg-white dark:bg-[#1c2650] text-gray-800 dark:text-gray-200" />
+            <span class="absolute left-2.5 top-2 text-gray-400 dark:text-gray-400 text-sm">
+              <i class="fas fa-user"></i>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div>
+        <label for="email" class="block text-sm font-semibold text-gray-700 dark:text-gray-200">Email</label>
+        <div class="relative mt-1">
+          <input type="email" id="email" name="email" value="<%= oldInput.email %>" required
+            class="w-full border border-gray-300 dark:border-gray-600 rounded-lg pl-7 pr-3 py-1.5 text-sm shadow-sm 
+                   focus:ring-2 focus:ring-[#FF385C] focus:border-[#FF385C] outline-none transition bg-white dark:bg-[#1c2650] text-gray-800 dark:text-gray-200" />
+          <span class="absolute left-2.5 top-2 text-gray-400 dark:text-gray-400 text-sm">
+            <i class="fas fa-envelope"></i>
+          </span>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div>
+        <label for="password" class="block text-sm font-semibold text-gray-700 dark:text-gray-200">Password</label>
+        <div class="relative mt-1">
+          <input type="password" id="password" name="password" required
+            class="w-full border border-gray-300 dark:border-gray-600 rounded-lg pl-7 pr-3 py-1.5 text-sm shadow-sm 
+                   focus:ring-2 focus:ring-[#FF385C] focus:border-[#FF385C] outline-none transition bg-white dark:bg-[#1c2650] text-gray-800 dark:text-gray-200" />
+          <span class="absolute left-2.5 top-2 text-gray-400 dark:text-gray-400 text-sm">
+            <i class="fas fa-lock"></i>
+          </span>
+        </div>
+      </div>
+
+      <!-- Confirm Password -->
+      <div>
+        <label for="confirm-pass" class="block text-sm font-semibold text-gray-700 dark:text-gray-200">Confirm Password</label>
+        <div class="relative mt-1">
+          <input type="password" id="confirm-pass" name="confirm-pass" required
+            class="w-full border border-gray-300 dark:border-gray-600 rounded-lg pl-7 pr-3 py-1.5 text-sm shadow-sm 
+                   focus:ring-2 focus:ring-[#FF385C] focus:border-[#FF385C] outline-none transition bg-white dark:bg-[#1c2650] text-gray-800 dark:text-gray-200" />
+          <span class="absolute left-2.5 top-2 text-gray-400 dark:text-gray-400 text-sm">
+            <i class="fas fa-lock"></i>
+          </span>
+        </div>
+      </div>
+
+      <!-- User Type -->
+      <div>
+        <span class="block text-sm font-semibold text-gray-700 dark:text-gray-200">User Type</span>
+        <div class="mt-2 flex items-center space-x-8">
+          <label class="flex items-center space-x-2 cursor-pointer">
+            <input type="radio" id="guest" name="userType" value="guest" <%= oldInput.userType == "guest" ? "checked" : "" %> required
+              class="h-3.5 w-3.5 text-[#FF385C] border-gray-300 dark:border-gray-600 focus:ring-[#FF385C]" />
+            <span class="text-gray-700 dark:text-gray-200 text-sm font-medium">Guest</span>
+          </label>
+
+          <label class="flex items-center space-x-2 cursor-pointer">
+            <input type="radio" id="host" name="userType" value="host" <%= oldInput.userType == "host" ? "checked" : "" %> required
+              class="h-3.5 w-3.5 text-[#FF385C] border-gray-300 dark:border-gray-600 focus:ring-[#FF385C]" />
+            <span class="text-gray-700 dark:text-gray-200 text-sm font-medium">Host</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Accept Terms & Conditions -->
+      <div class="flex items-center space-x-3 bg-gray-50 dark:bg-[#0d1a33] px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-600">
+        <input type="checkbox" id="terms" name="terms" required
+          class="h-3.5 w-3.5 text-[#FF385C] border-gray-300 dark:border-gray-600 rounded focus:ring-[#FF385C]" />
+        <label for="terms" class="text-sm text-gray-700 dark:text-gray-200">
+          I accept the <a href="/terms" class="text-[#FF385C] font-semibold hover:underline">Terms & Conditions</a>
+        </label>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit"
+        class="w-full bg-[#FF385C] text-white font-semibold text-sm px-6 py-2 rounded-lg shadow-md 
+               hover:bg-red-600 transform hover:scale-[1.02] transition duration-200">
+        Sign Up
+      </button>
+
+      <!-- Already have an account -->
+      <p class="text-center text-sm text-gray-600 dark:text-gray-400 mt-3">
+        Already have an account?
+        <a href="/login" class="text-[#FF385C] font-semibold hover:underline">Login</a>
+      </p>
+    </form>
+  </main>
+
+  <!-- FontAwesome for icons -->
+  <script src="https://kit.fontawesome.com/your-kit-id.js" crossorigin="anonymous"></script>
+</body>
+</html>

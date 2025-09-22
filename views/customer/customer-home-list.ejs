@@ -1,0 +1,89 @@
+<%- include('../partials/page-title') %>
+<body class="bg-gray-50 dark:bg-[#161f3e] font-sans text-gray-800 dark:text-gray-200">
+  <!-- Navbar -->
+  <%- include('../partials/header') %>
+
+  <main class="flex flex-col mt-20 px-6 w-full max-w-7xl mx-auto">
+    <!-- Header with heading on left and Back Home button on right -->
+    <div class="flex items-center justify-between mb-10">
+      <h1 class="text-4xl font-bold text-[#FF385C]">
+        <% 
+          function capitalizeWords(str) {
+            return str.replace(/\b\w/g, char => char.toUpperCase());
+          }
+        %>
+
+
+        <% if (typeof location !== 'undefined' && location.trim() !== '') { %>
+          <% if (registeredHomes.length > 0) { %>
+            Homes in <%= capitalizeWords(location) %>
+          <% } else { %>
+            No homes found in <%= capitalizeWords(location) %>
+          <% } %>
+        <% } else { %>
+          Featured Homes
+        <% } %>
+      </h1>
+      
+      <a href="/">
+        <button class="bg-[#FF385C] text-white font-semibold py-2 px-6 rounded-lg shadow-md hover:bg-[#e63950] transition duration-200">
+          ← Back Home
+        </button>
+      </a>
+    </div>
+
+    <% if (registeredHomes.length > 0) { %>
+      <!-- Grid for cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 w-full">
+        <% registeredHomes.forEach(home => { %>
+          <div class="bg-white dark:bg-[#070F2B] rounded-3xl shadow-lg overflow-hidden flex flex-col transition-transform duration-300 hover:shadow-2xl hover:scale-105 relative text-gray-800 dark:text-gray-200">
+
+            <!-- Image with top-right favourite button -->
+            <a href="/home-details/<%= home._id %>" class="block relative group h-56 overflow-hidden">
+              <img src="<%= home.photo[4] || '/images/default-home.jpg' %>" 
+                   alt="Home Image" 
+                   class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+
+              <% if(isLoggedIn){ %>
+                <div class="absolute top-3 right-3">
+                  <%- include('../partials/favourites-button', { home: home }) %>
+                </div>
+              <% } %>
+
+              <!-- Rating Overlay -->
+              <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/60 to-transparent p-4 flex justify-between items-center text-white">
+                <h2 class="text-lg font-bold truncate"><%= home.name %></h2>
+                <p class="text-yellow-400 font-semibold flex items-center text-sm">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                  </svg>
+                  <span><%= home.rating %></span>
+                </p>
+              </div>
+            </a>
+
+            <!-- Card Content -->
+            <div class="p-5 flex flex-col flex-grow gap-2">
+              <p class="text-gray-700 dark:text-gray-300 text-sm mb-1"><span class="font-semibold">Price/night:</span> &#x20B9;<%= home.price %></p>
+              <p class="text-gray-700 dark:text-gray-300 text-sm mb-1"><span class="font-semibold">Location:</span> <%= home.location %></p>
+            </div>
+
+            <!-- Footer -->
+            <div class="flex justify-start items-center border-t border-gray-200 dark:border-gray-700 px-5 py-3">
+              <a href="/book-now/<%= home._id %>" 
+                 class="text-[#FF385C] font-semibold hover:underline text-sm">
+                Book Now
+              </a>
+            </div>
+
+          </div>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <p class="text-gray-600 dark:text-gray-300 text-lg mt-10">No homes available at the moment.</p>
+    <% } %>
+  </main>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>

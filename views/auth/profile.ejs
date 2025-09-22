@@ -1,0 +1,46 @@
+<%- include('../partials/page-title') %>
+<body class="bg-gray-50 dark:bg-[#161f3e] font-sans text-gray-800 dark:text-gray-200">
+  <!-- Navbar -->
+  <%- include('../partials/header') %>
+
+  <main class="flex flex-col items-center mt-20 px-6">
+    <h1 class="text-3xl font-bold text-[#FF385C] mb-10 w-full max-w-3xl mx-0">
+      My Profile
+    </h1>
+
+    <div class="bg-white dark:bg-[#070F2B] rounded-xl shadow-md p-8 w-full max-w-3xl flex flex-col items-center">
+      <!-- Profile Photo -->
+      <div class="relative mb-6 w-32 h-32">
+        <% if(user.profilePhoto) { %>
+          <img src="/<%= user.profilePhoto %>" 
+               alt="Profile Photo" 
+               class="w-32 h-32 object-cover rounded-full border-4 border-[#FF385C] shadow-md">
+        <% } else { %>
+          <div class="w-32 h-32 flex items-center justify-center rounded-full border-4 border-[#FF385C] bg-gray-100 dark:bg-gray-700 shadow-md">
+            <!-- User Icon SVG -->
+            <svg class="w-16 h-16 text-gray-400 dark:text-gray-300" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
+            </svg>
+          </div>
+        <% } %>
+      </div>
+
+      <!-- User Info -->
+      <div class="text-center mb-6">
+        <h2 class="text-2xl font-semibold text-gray-800 dark:text-gray-200"><%= user.fName %> <%= user.lName %></h2>
+        <p class="text-gray-600 dark:text-gray-400"><%= user.email %></p>
+      </div>
+
+      <!-- Upload Form -->
+      <form action="/profile/photo" method="POST" enctype="multipart/form-data" class="flex flex-col items-center gap-4">
+        <label class="cursor-pointer bg-[#FF385C] text-white py-2 px-6 rounded-lg shadow-md hover:bg-[#e63950] transition duration-200">
+          <input type="file" name="profilePhoto" class="hidden" accept="image/*" onchange="this.form.submit()">
+          Change Profile Photo
+        </label>
+      </form>
+    </div>
+  </main>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>

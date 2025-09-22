@@ -1,0 +1,42 @@
+<%- include('../partials/page-title') %>
+<body class="bg-gray-50 dark:bg-[#161f3e] font-sans text-gray-800 dark:text-gray-200">
+  <%- include('../partials/header') %>
+
+  <main class="flex flex-col items-center justify-center h-[80vh] text-center px-6">
+    
+    <!-- Success Card -->
+    <div class="bg-white dark:bg-[#070F2B] shadow-lg rounded-2xl p-10 max-w-xl w-full text-gray-800 dark:text-gray-200">
+      
+      <!-- Success Icon -->
+      <div class="flex justify-center mb-6">
+        <div class="bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-400 p-4 rounded-full shadow-md">
+          <svg xmlns="http://www.w3.org/2000/svg" 
+               class="h-10 w-10" 
+               fill="none" 
+               viewBox="0 0 24 24" 
+               stroke="currentColor" 
+               stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" 
+                  d="M9 12l2 2l4-4m6 2a9 9 0 11-18 0a9 9 0 0118 0z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Title -->
+      <h1 class="text-3xl font-bold text-[#FF385C] mb-4">
+        Logged in Successfully!
+      </h1>
+
+      <p class="text-gray-600 dark:text-gray-300 mb-8">
+        Redirecting to homepage... 
+      </p>
+    </div>
+  </main>
+</body>
+</html>
+
+<script>
+  setTimeout(() => {
+    window.location.href = "/";
+  }, 1500); // 1.5 seconds
+</script>

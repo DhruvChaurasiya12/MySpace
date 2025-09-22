@@ -1,0 +1,66 @@
+<%- include('../partials/page-title') %>
+<body class="bg-gradient-to-br from-gray-100 to-gray-200 dark:from-[#161f3e] dark:to-[#161f3e] font-sans text-gray-800 dark:text-gray-200 min-h-screen flex flex-col">
+  
+  <%- include('../partials/header') %>
+
+  <main class="flex-grow flex items-center justify-center px-4">
+    <div class="w-full max-w-md bg-white dark:bg-[#070F2B] p-8 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700">
+      
+      <!-- Title -->
+      <h1 class="text-3xl font-extrabold text-center text-[#FF385C] mb-2">Welcome Back</h1>
+      <p class="text-sm text-gray-500 dark:text-gray-400 text-center mb-8">Enter your login details to continue</p>
+
+      <!-- Error Box -->
+      <% if (errorMessage && errorMessage.length > 0) { %>
+        <div class="mb-6 p-4 bg-red-50 dark:bg-red-900 border border-red-300 dark:border-red-600 text-red-700 dark:text-red-300 rounded-lg text-sm">
+          <%= errorMessage %>
+        </div>
+      <% } %>
+
+      <!-- Form -->
+      <form action="/login" method="post" class="space-y-5">
+        
+        <!-- Email -->
+        <div>
+          <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
+          <input type="text" id="email" name="email" value="<%= oldInput.email %>" required
+            class="w-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-[#161f3e] rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-[#FF385C] focus:border-[#FF385C] outline-none transition shadow-sm text-gray-800 dark:text-gray-200" 
+            placeholder="you@example.com" />
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label for="password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Password</label>
+          <input type="password" id="password" name="password" required
+            class="w-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-[#161f3e] rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-[#FF385C] focus:border-[#FF385C] outline-none transition shadow-sm text-gray-800 dark:text-gray-200" 
+            placeholder="••••••••" />
+        </div>
+
+        <!-- Forgot Password -->
+        <div class="flex justify-end">
+          <a href="/forgot-password" class="text-sm text-[#FF385C] hover:underline">Forgot password?</a>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit"
+          class="w-full bg-[#FF385C] text-white px-6 py-3 rounded-lg shadow hover:bg-red-600 transition duration-200 font-semibold">
+          Sign In
+        </button>
+      </form>
+
+      <!-- Divider -->
+      <div class="my-6 flex items-center">
+        <div class="flex-grow border-t border-gray-300 dark:border-gray-700"></div>
+        <span class="mx-3 text-xs text-gray-400 uppercase">Or</span>
+        <div class="flex-grow border-t border-gray-300 dark:border-gray-700"></div>
+      </div>
+
+      <!-- Signup Redirect -->
+      <p class="text-sm text-center text-gray-600 dark:text-gray-300">
+        Don’t have an account? 
+        <a href="/sign-up" class="text-[#FF385C] font-medium hover:underline">Sign up</a>
+      </p>
+    </div>
+  </main>
+</body>
+</html>

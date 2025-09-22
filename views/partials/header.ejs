@@ -1,0 +1,209 @@
+<header class="bg-white dark:bg-[#070F2B] sticky top-0 z-50 shadow-sm text-gray-900 dark:text-gray-100">
+  <!-- First Row: Logo, Tabs, Profile -->
+  <div class="flex items-center justify-between max-w-7xl mx-auto px-4 md:px-6 py-3">
+    <!-- Left: Logo -->
+    <a href="/" class="flex items-center ml-1 md:ml-2">
+      <span class="text-2xl font-extrabold text-[#FF385C] tracking-tight">MySpace</span>
+    </a>
+
+    <!-- Center: Tabs (hidden on mobile) -->
+    <div class="hidden md:flex space-x-6 md:space-x-10 relative">
+      <% if(isLoggedIn && user.userType === 'guest') { %>
+        <!-- Homes -->
+        <a href="/home-list" class="relative flex flex-col items-center text-gray-700 dark:text-gray-200 hover:text-[#FF385C] transition
+          <%= (pageTitle === 'Featured Homes') ? 'text-[#FF385C] font-semibold' : '' %>">
+          <div class="flex items-center space-x-2 pb-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M3 9.75L12 3l9 6.75v10.5a.75.75 0 01-.75.75h-5.25a.75.75 0 01-.75-.75v-4.5H9v4.5a.75.75 0 01-.75.75H3.75a.75.75 0 01-.75-.75V9.75z"/>
+            </svg>
+            <span>Homes</span>
+          </div>
+          <% if(pageTitle === 'Featured Homes'){ %>
+            <span class="absolute bottom-0 left-0 w-full h-1 bg-[#FF385C] rounded-full"></span>
+          <% } %>
+        </a>
+
+        <!-- Favourites -->
+        <a href="/favourite-list" class="relative flex flex-col items-center text-gray-700 dark:text-gray-200 hover:text-[#FF385C] transition
+          <%= (pageTitle === 'Favourites') ? 'text-[#FF385C] font-semibold' : '' %>">
+          <div class="flex items-center space-x-2 pb-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 21l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.18L12 21z"/>
+            </svg>
+            <span>Favourites</span>
+          </div>
+          <% if(pageTitle === 'Favourites'){ %>
+            <span class="absolute bottom-0 left-0 w-full h-1 bg-[#FF385C] rounded-full"></span>
+          <% } %>
+        </a>
+
+        <!-- Bookings -->
+        <a href="/my-bookings" class="relative flex flex-col items-center text-gray-700 dark:text-gray-200 hover:text-[#FF385C] transition
+          <%= (pageTitle === 'My Bookings') ? 'text-[#FF385C] font-semibold' : '' %>">
+          <div class="flex items-center space-x-2 pb-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M3 7h18v2H3V7zm0 4h18v10H3V11zm5-8v4h2V3H8zm6 0v4h2V3h-2z"/>
+            </svg>
+            <span>Bookings</span>
+          </div>
+          <% if(pageTitle === 'My Bookings' || pageTitle === 'Book Now'){ %>
+            <span class="absolute bottom-0 left-0 w-full h-1 bg-[#FF385C] rounded-full"></span>
+          <% } %>
+        </a>
+      <% } else if(isLoggedIn && user.userType === 'host') { %>
+        <!-- Add Home -->
+        <a href="/host/register-home" class="relative flex flex-col items-center text-gray-700 dark:text-gray-200 hover:text-[#FF385C] transition
+          <%= (pageTitle === 'Add Home') ? 'text-[#FF385C] font-semibold' : '' %>">
+          <div class="flex items-center space-x-2 pb-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 4v16m8-8H4"/>
+            </svg>
+            <span>+ Add Home</span>
+          </div>
+          <% if(pageTitle === 'Register Home'){ %>
+            <span class="absolute bottom-0 left-0 w-full h-1 bg-[#FF385C] rounded-full"></span>
+          <% } %>
+        </a>
+
+        <!-- My Homes -->
+        <a href="/host/home-list" class="relative flex flex-col items-center text-gray-700 dark:text-gray-200 hover:text-[#FF385C] transition
+          <%= (pageTitle === 'My Homes') ? 'text-[#FF385C] font-semibold' : '' %>">
+          <div class="flex items-center space-x-2 pb-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M3 9.75L12 3l9 6.75v10.5a.75.75 0 01-.75.75h-5.25a.75.75 0 01-.75-.75v-4.5H9v4.5a.75.75 0 01-.75.75H3.75a.75.75 0 01-.75-.75V9.75z"/>
+            </svg>
+            <span>My Homes</span>
+          </div>
+          <% if(pageTitle === 'Registered Homes'){ %>
+            <span class="absolute bottom-0 left-0 w-full h-1 bg-[#FF385C] rounded-full"></span>
+          <% } %>
+        </a>
+      <% } %>
+    </div>
+
+    <!-- Profile + Hamburger -->
+    <div class="flex items-center gap-3">
+      <!-- Profile -->
+      <div class="relative flex items-center">
+        <button id="profile-btn" class="flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 hover:shadow-md transition overflow-hidden border dark:border-gray-700">
+          <% if (isLoggedIn && user.profilePhoto) { %>
+            <img src="/<%= user.profilePhoto %>" alt="Profile Photo" class="w-full h-full object-cover">
+          <% } else { %>
+            <div class="w-full h-full flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-gray-600 dark:text-gray-300">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
+              </svg>
+            </div>
+          <% } %>
+        </button>
+
+        <div id="profile-dropdown" 
+          class="hidden absolute right-0 mt-1 w-48 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-md py-2 z-50">
+          <button id="mode-toggle" class="w-full flex items-center gap-2 text-left px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700">
+              <span id="mode-text">Toggle Mode</span>
+              <span id="mode-icon"></span>
+            </button>
+          <% if(isLoggedIn) { %>
+            <p class="px-4 py-2 text-gray-600 dark:text-gray-300">Hello, <%= user.fName %>!</p>
+            <a href="/profile" class="block px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700">View Profile</a>
+            
+            <form action="/logout" method="POST">
+              <button type="submit" class="block w-full text-left px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700">Logout</button>
+            </form>
+          <% } else { %>
+            
+            <a href="/sign-up" class="block px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700">Sign Up</a>
+            <a href="/login" class="block px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700">Login</a>
+          <% } %>
+        </div>
+      </div>
+
+      <!-- Hamburger (mobile only) -->
+      <button id="mobile-menu-btn" class="md:hidden">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-gray-700 dark:text-gray-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Second Row: Search Bar -->
+  <% if(isLoggedIn && pageTitle != 'Register Home' && pageTitle != 'Edit Home' && pageTitle != 'Registered Homes') { %>
+    <div class="flex justify-center px-4 md:px-6 py-4 shadow-md bg-white dark:bg-[#070F2B]">
+      <form action="/location" method="post" class="flex w-full max-w-3xl relative">
+        <input 
+          type="text" 
+          name="location" 
+          placeholder="Search destination" 
+          value="<%= typeof location !== 'undefined' ? location : '' %>"
+          class="flex-1 px-8 py-4 rounded-full border border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-[#FF385C] focus:border-transparent shadow-md text-gray-700 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
+        >
+        <button type="submit" class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-[#FF385C] w-12 h-12 rounded-full flex items-center justify-center hover:bg-[#e63950] shadow-md transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35A7.5 7.5 0 1110.5 3a7.5 7.5 0 016.15 13.65z"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+  <% } %>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden md:hidden px-4 py-4 border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 space-y-2">
+    <% if(isLoggedIn && user.userType === 'guest') { %>
+      <a href="/home-list" class="block text-gray-700 dark:text-gray-200 hover:text-[#FF385C]">Homes</a>
+      <a href="/favourite-list" class="block text-gray-700 dark:text-gray-200 hover:text-[#FF385C]">Favourites</a>
+      <a href="/my-bookings" class="block text-gray-700 dark:text-gray-200 hover:text-[#FF385C]">Bookings</a>
+    <% } else if(isLoggedIn && user.userType === 'host') { %>
+      <a href="/host/register-home" class="block text-gray-700 dark:text-gray-200 hover:text-[#FF385C]">+ Add Home</a>
+      <a href="/host/home-list" class="block text-gray-700 dark:text-gray-200 hover:text-[#FF385C]">My Homes</a>
+    <% } %>
+  </div>
+</header>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Profile dropdown
+  const profileBtn = document.getElementById("profile-btn");
+  const profileDropdown = document.getElementById("profile-dropdown");
+
+  profileBtn?.addEventListener("click", () => {
+    profileDropdown.classList.toggle("hidden");
+    profileDropdown.style.top = "3rem";
+  });
+
+  // Mobile menu
+  const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  mobileMenuBtn?.addEventListener("click", () => {
+    mobileMenu?.classList.toggle("hidden");
+  });
+
+  // Mode toggle logic
+  const modeToggleBtn = document.getElementById("mode-toggle");
+  const modeText = document.getElementById("mode-text");
+  const modeIcon = document.getElementById("mode-icon");
+
+  function setMode() {
+    const isDark = document.documentElement.classList.contains("dark");
+    if(isDark) {
+      modeText.textContent = "Light Mode";
+      modeIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18z"/></svg>`;
+    } else {
+      modeText.textContent = "Dark Mode";
+      modeIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>`;
+    }
+  }
+
+  modeToggleBtn?.addEventListener("click", () => {
+    document.documentElement.classList.toggle("dark");
+    localStorage.setItem("theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
+    setMode();
+  });
+
+  // Load saved theme
+  const savedTheme = localStorage.getItem("theme");
+  if(savedTheme === "dark") document.documentElement.classList.add("dark");
+  setMode();
+});
+</script>

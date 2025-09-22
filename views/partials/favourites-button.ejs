@@ -1,0 +1,15 @@
+<% if(isLoggedIn && user.userType === 'guest'){ %>
+  <form action="/favourite-list" method="POST" class="absolute top-3 right-3 z-20">
+    <input type="hidden" name="_id" value="<%= home._id %>" />
+
+    <button type="submit" 
+            class="group relative w-10 h-10 flex items-center justify-center rounded-full bg-white shadow-md hover:shadow-lg transition-all duration-300">
+      
+      <!-- Heart Icon -->
+      <span class="text-gray-300 group-hover:text-[#FF385C] text-2xl transition-colors duration-300">❤️</span>
+      
+      <!-- Pop animation -->
+      <span class="absolute inset-0 rounded-full bg-[#FF385C] opacity-0 group-hover:opacity-20 scale-95 group-hover:scale-110 transition-all duration-300"></span>
+    </button>
+  </form>
+<% } %>

@@ -1,0 +1,142 @@
+<%- include('../partials/page-title') %>
+<body class="bg-[#fefefe] dark:bg-[#161f3e] font-sans text-gray-800 dark:text-gray-200">
+
+<%- include('../partials/header') %>
+
+<main class="max-w-lg mx-auto mt-12 p-8 rounded-2xl shadow-2xl border 
+            border-gray-200 dark:border-gray-600 
+            bg-white dark:bg-[#070F2B]">
+
+  <h1 class="text-3xl font-extrabold text-center text-[#FF385C] mb-6 tracking-tight">
+    Register Your Home
+  </h1>
+
+  <% if (errorMessage && errorMessage.length > 0) { %>
+    <div class="mb-6 p-4 bg-red-100 dark:bg-red-900 border border-red-400 dark:border-red-700 text-red-700 dark:text-red-300 rounded-lg">
+      <ul class="list-disc list-inside">
+          <li><%= errorMessage %></li>
+      </ul>
+    </div>
+  <% } %>
+
+  <form action="/host/register-home" method="post" class="space-y-5" enctype="multipart/form-data">
+
+    <!-- Home Name -->
+    <div>
+      <label for="name" class="block text-sm font-semibold text-gray-700 dark:text-gray-300">Home Name</label>
+      <div class="relative mt-1">
+        <input type="text" id="name" name="name" required
+          class="w-full border border-gray-300 dark:border-gray-600 rounded-lg pl-7 pr-3 py-2 text-sm shadow-sm 
+                 bg-white text-gray-800 
+                 dark:bg-[#070F2B] dark:text-gray-200
+                 focus:ring-2 focus:ring-[#FF385C] focus:border-[#FF385C] outline-none transition" />
+        <span class="absolute left-2 top-2.5 text-gray-400 text-sm">
+          <i class="fas fa-home"></i>
+        </span>
+      </div>
+    </div>
+
+    <!-- Location -->
+    <div>
+      <label for="location" class="block text-sm font-semibold text-gray-700 dark:text-gray-300">Location</label>
+      <div class="relative mt-1">
+        <input type="text" id="location" name="location" required
+          class="w-full border border-gray-300 dark:border-gray-600 rounded-lg pl-7 pr-3 py-2 text-sm shadow-sm 
+                 bg-white text-gray-800 
+                 dark:bg-[#070F2B] dark:text-gray-200
+                 focus:ring-2 focus:ring-[#FF385C] focus:border-[#FF385C] outline-none transition" />
+        <span class="absolute left-2 top-2.5 text-gray-400 text-sm">
+          <i class="fas fa-map-marker-alt"></i>
+        </span>
+      </div>
+    </div>
+
+    <!-- Price per night -->
+    <div>
+      <label for="price" class="block text-sm font-semibold text-gray-700 dark:text-gray-300">Price per Night</label>
+      <div class="relative mt-1">
+        <input type="number" id="price" name="price" required
+          class="w-full border border-gray-300 dark:border-gray-600 rounded-lg pl-7 pr-3 py-2 text-sm shadow-sm 
+                 bg-white text-gray-800 
+                 dark:bg-[#070F2B] dark:text-gray-200
+                 focus:ring-2 focus:ring-[#FF385C] focus:border-[#FF385C] outline-none transition" />
+        <span class="absolute left-2 top-2.5 text-gray-400 text-sm">
+          <i class="fas fa-dollar-sign"></i>
+        </span>
+      </div>
+    </div>
+
+    <!-- Rating -->
+    <div>
+      <label for="rating" class="block text-sm font-semibold text-gray-700 dark:text-gray-300">Rating (0 - 5)</label>
+      <div class="relative mt-1">
+        <input type="number" id="rating" name="rating" min="0" max="5" step="0.1" required
+          class="w-full border border-gray-300 dark:border-gray-600 rounded-lg pl-7 pr-3 py-2 text-sm shadow-sm 
+                 bg-white text-gray-800 
+                 dark:bg-[#070F2B] dark:text-gray-200
+                 focus:ring-2 focus:ring-[#FF385C] focus:border-[#FF385C] outline-none transition" />
+        <span class="absolute left-2 top-2.5 text-gray-400 text-sm">
+          <i class="fas fa-star"></i>
+        </span>
+      </div>
+    </div>
+
+    <!-- Photos -->
+    <div>
+      <label for="photo" class="block text-sm font-semibold text-gray-700 dark:text-gray-300">Photos</label>
+      <div class="relative mt-1">
+        <input type="file" id="photo" name="photo" accept="Image/*" multiple required
+          class="w-full border border-gray-300 dark:border-gray-600 rounded-lg pl-7 pr-3 py-2 text-sm shadow-sm 
+                 bg-white text-gray-800 
+                 dark:bg-[#070F2B] dark:text-gray-200
+                 focus:ring-2 focus:ring-[#FF385C] focus:border-[#FF385C] outline-none transition" />
+        <span class="absolute left-2 top-2.5 text-gray-400 text-sm">
+          <i class="fas fa-image"></i>
+        </span>
+      </div>
+    </div>
+
+    <!-- Rules -->
+    <div>
+      <label for="rules" class="block text-sm font-semibold text-gray-700 dark:text-gray-300">Home Rules (PDF)</label>
+      <div class="relative mt-1">
+        <input type="file" id="rules" name="rules" accept="application/pdf" required
+          class="w-full border border-gray-300 dark:border-gray-600 rounded-lg pl-7 pr-3 py-2 text-sm shadow-sm 
+                 bg-white text-gray-800 
+                 dark:bg-[#070F2B] dark:text-gray-200
+                 focus:ring-2 focus:ring-[#FF385C] focus:border-[#FF385C] outline-none transition" />
+        <span class="absolute left-2 top-2.5 text-gray-400 text-sm">
+          <i class="fas fa-file-pdf"></i>
+        </span>
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div>
+      <label for="description" class="block text-sm font-semibold text-gray-700 dark:text-gray-300">Home Description</label>
+      <div class="relative mt-1">
+        <textarea id="description" name="description" placeholder="Enter the details of your home." required
+          class="w-full border border-gray-300 dark:border-gray-600 rounded-lg pl-7 pr-3 py-2 text-sm shadow-sm 
+                 bg-white text-gray-800 
+                 dark:bg-[#070F2B] dark:text-gray-200
+                 focus:ring-2 focus:ring-[#FF385C] focus:border-[#FF385C] outline-none transition"></textarea>
+        <span class="absolute left-2 top-2.5 text-gray-400 text-sm">
+          <i class="fas fa-align-left"></i>
+        </span>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit"
+      class="w-full bg-[#FF385C] text-white font-semibold text-sm px-6 py-2.5 rounded-lg shadow-md 
+             hover:bg-red-600 transform hover:scale-[1.02] transition duration-200">
+      Register Home
+    </button>
+  </form>
+</main>
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</body>
+</html>

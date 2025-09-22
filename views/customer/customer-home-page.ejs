@@ -1,0 +1,57 @@
+<%- include('../partials/page-title') %>
+<body class="bg-gray-50 dark:bg-[#161f3e] font-sans text-gray-800 dark:text-gray-200">
+  <!-- Navbar -->
+  <%- include('../partials/header') %>
+
+  <main class="flex flex-col items-center mt-20 px-6">
+    <h1 class="text-3xl font-bold text-[#FF385C] mb-10 w-full max-w-7xl mx-0">
+      Popular Homes
+    </h1>
+
+    <!-- Grid for 4 cards per row on large screens -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl w-full">
+      <% registeredHomes.slice(0, 8).forEach(home => { %>
+        <div class="bg-white dark:bg-[#070F2B] rounded-3xl shadow-lg overflow-hidden flex flex-col transition-transform duration-300 hover:shadow-2xl hover:scale-105 relative">
+
+          <!-- Image with floating favourite button -->
+          <a href="/home-details/<%= home._id %>" class="block relative group h-56 overflow-hidden">
+            <img src="<%= home.photo[4] %>" 
+                 alt="Home Image" 
+                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+
+            <!-- Floating Favourite Button for logged-in users -->
+            <% if(isLoggedIn ){ %>
+              <div class="absolute top-3 right-3">
+                <%- include('../partials/favourites-button', { home: home }) %>
+              </div>
+            <% } %>
+
+            <!-- Rating Overlay -->
+            <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/60 to-transparent p-4 flex justify-between items-center text-white">
+              <h2 class="text-lg font-bold truncate"><%= home.name %></h2>
+              <p class="text-yellow-400 font-semibold flex items-center text-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                </svg>
+                <span><%= home.rating %></span>
+              </p>
+            </div>
+          </a>
+
+          <!-- Card Content -->
+          <div class="p-5 flex flex-col flex-grow justify-between">
+            <p class="text-gray-700 dark:text-gray-300 text-sm mb-1">
+              <span class="font-semibold">Price/night:</span> &#x20B9;<%= home.price %>
+            </p>
+            <p class="text-gray-700 dark:text-gray-300 text-sm mb-1">
+              <span class="font-semibold">Location:</span> <%= home.location %>
+            </p>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </main>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>
